@@ -47,3 +47,183 @@
   box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1), 0px 10px 20px rgba(0, 0, 0, 0.1);
   border-radius: 50%;
 }
+
+/* =============================================
+   PILL TABS (used by Projects)
+   ============================================= */
+
+.skills {
+  padding-top: 4rem;
+}
+
+.pill-tabs {
+  display: flex;
+  width: fit-content;
+  max-width: calc(100% - 3.2rem);
+  margin: 3.2rem auto 0;
+  padding: 0.5rem;
+  gap: 0.4rem;
+  background: #eef1f5;
+  border-radius: 999px;
+}
+
+.pill-tab {
+  font-family: var(--font-family);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--black-text);
+  opacity: 0.6;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  padding: 1.1rem 2.4rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+}
+
+.pill-tab:hover {
+  opacity: 1;
+}
+
+.pill-tab[aria-selected="true"] {
+  background: var(--black);
+  color: var(--white-text);
+  opacity: 1;
+}
+
+.pill-tab:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.sample-edits {
+  width: 100%;
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: 2.4rem;
+  border: 2px dashed #c9d6e6;
+  border-radius: 1.6rem;
+  text-align: center;
+  font-family: var(--font-family);
+  font-size: 1.4rem;
+  color: var(--black-text);
+}
+
+.sample-edits-title {
+  font-weight: 800;
+  font-size: 1.6rem;
+  margin-bottom: 0.6rem;
+}
+
+/* =============================================
+   EXPERIENCE
+   ============================================= */
+
+.experience {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 0 3.2rem 6.4rem;
+}
+
+.experience-h2 {
+  font-family: var(--heading-family);
+  background: var(--heading-color);
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(2.4rem, 1.8rem + 1.6vw, 2.8rem);
+  text-align: center;
+  margin-bottom: 3.2rem;
+}
+
+.timeline {
+  list-style: none;
+  border-left: 2px solid #dbe6f3;
+  padding-left: 2.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3.2rem;
+}
+
+.timeline-item {
+  position: relative;
+  font-family: var(--font-family);
+  color: var(--black-text);
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -3.6rem;
+  top: 0.3rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--primary-color);
+  box-shadow: 0 0 0 4px #e3efff;
+}
+
+.timeline-date {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 0.4rem;
+}
+
+.timeline-role {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 0.8rem;
+}
+
+.timeline-text {
+  font-size: 1.5rem;
+  line-height: 1.6;
+  opacity: 0.75;
+}
+
+@media (max-width: 480px) {
+  .pill-tab {
+    padding: 1rem 1.4rem;
+    font-size: 1.3rem;
+  }
+}
+
+/* =============================================
+   SKILL GROUPS
+   ============================================= */
+
+.skills-group {
+  padding-top: 4rem;
+}
+
+.skills-group-label {
+  font-family: var(--font-family);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--primary-color);
+}
+
+.skills .skills-group .skills-flex {
+  padding-top: 2.4rem;
+  padding-bottom: 0;
+}
+
+.experience {
+  padding-top: 8rem;
+}
+
+/* Projects tabs */
+.project .project-h1 {
+  padding-bottom: 0;
+}
+
+.project-tabs {
+  margin-bottom: clamp(5.4rem, 0.8118rem + 11.7647vw, 6.4rem);
+}
+
+[data-category][hidden] {
+  display: none !important;
+}

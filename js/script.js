@@ -59,3 +59,32 @@ window.addEventListener("scroll", () => {
     ticking = true;
   }
 });
+
+// =============================================
+// PROJECT TABS - filter cards by Web / Editing
+// =============================================
+const projectTabs = document.querySelectorAll(".project-tabs .pill-tab");
+const projectItems = document.querySelectorAll(".project-container [data-category]");
+
+function selectProjectTab(tab) {
+  projectTabs.forEach((t) => {
+    const selected = t === tab;
+    t.setAttribute("aria-selected", selected);
+    t.tabIndex = selected ? 0 : -1;
+  });
+  projectItems.forEach((item) => {
+    item.hidden = item.dataset.category !== tab.dataset.filter;
+  });
+  if (window.AOS) AOS.refresh();
+}
+
+projectTabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => selectProjectTab(tab));
+  tab.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const step = e.key === "ArrowRight" ? 1 : projectTabs.length - 1;
+    const next = projectTabs[(i + step) % projectTabs.length];
+    next.focus();
+    selectProjectTab(next);
+  });
+});
