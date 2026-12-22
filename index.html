@@ -5,18 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Styles - Organized by Section -->
     <!-- Change the ?v= number (and the one on script.js) after editing CSS or JS, so visitors never get old files -->
-    <link rel="stylesheet" href="css/global.css?v=20261223g" />
-    <link rel="stylesheet" href="css/header.css?v=20261223g" />
-    <link rel="stylesheet" href="css/hero.css?v=20261223g" />
-    <link rel="stylesheet" href="css/skills.css?v=20261223g" />
-    <link rel="stylesheet" href="css/marquee.css?v=20261223g" />
-    <link rel="stylesheet" href="css/project.css?v=20261223g" />
-    <link rel="stylesheet" href="css/videos.css?v=20261223g" />
-    <link rel="stylesheet" href="css/about.css?v=20261223g" />
-    <link rel="stylesheet" href="css/contact.css?v=20261223g" />
-    <link rel="stylesheet" href="css/footer.css?v=20261223g" />
-    <link rel="stylesheet" href="css/responsive.css?v=20261223g" />
-    <link rel="stylesheet" href="css/animation.css?v=20261223g" />
+    <link rel="stylesheet" href="css/global.css?v=20261223j" />
+    <link rel="stylesheet" href="css/header.css?v=20261223j" />
+    <link rel="stylesheet" href="css/hero.css?v=20261223j" />
+    <link rel="stylesheet" href="css/skills.css?v=20261223j" />
+    <link rel="stylesheet" href="css/marquee.css?v=20261223j" />
+    <link rel="stylesheet" href="css/project.css?v=20261223j" />
+    <link rel="stylesheet" href="css/videos.css?v=20261223j" />
+    <link rel="stylesheet" href="css/about.css?v=20261223j" />
+    <link rel="stylesheet" href="css/contact.css?v=20261223j" />
+    <link rel="stylesheet" href="css/footer.css?v=20261223j" />
+    <link rel="stylesheet" href="css/responsive.css?v=20261223j" />
+    <link rel="stylesheet" href="css/animation.css?v=20261223j" />
     <link
       rel="icon"
       type="image/x-icon"
@@ -188,8 +188,14 @@
     <section class="project hidden" id="project">
       <h1 class="project-h1">Projects</h1>
       <div class="pill-tabs project-tabs" role="tablist" aria-label="Project type">
-        <button class="pill-tab" role="tab" data-filter="web" aria-selected="true">Web</button>
-        <button class="pill-tab" role="tab" data-filter="editing" aria-selected="false" tabindex="-1">Editing</button>
+        <button class="pill-tab" role="tab" data-filter="web" aria-selected="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5 2.5 12 8 17.5M16 6.5l5.5 5.5-5.5 5.5M13.6 4.5l-3.2 15" /></svg>
+          Web
+        </button>
+        <button class="pill-tab" role="tab" data-filter="editing" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M10 8.3v7.4l6-3.7z" /></svg>
+          Editing
+        </button>
       </div>
       <div class="project-container">
         <div class="video-section" data-category="editing" hidden data-aos="fade-up" data-aos-duration="500">
@@ -917,7 +923,7 @@
     </section>
     <!-- end of contact -->
 
-    <script src="js/script.js?v=20261223g"></script>
+    <script src="js/script.js?v=20261223j"></script>
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
     <script>
       AOS.init();

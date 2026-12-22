@@ -64,11 +64,15 @@ window.addEventListener("scroll", () => {
 // PROJECT TABS - filter cards by Web / Editing
 // =============================================
 const projectTabs = document.querySelectorAll(".project-tabs .pill-tab");
-const projectItems = document.querySelectorAll(".project-container [data-category]");
+const projectContainer = document.querySelector(".project-container");
+const projectItems = projectContainer.querySelectorAll("[data-category]");
+let projectFade;
 
 function selectProjectTab(tab) {
-  projectTabs.forEach((t) => {
+  if (tab.getAttribute("aria-selected") === "true") return;
+  projectTabs.forEach((t, i) => {
     const selected = t === tab;
+    if (selected) tab.parentElement.style.setProperty("--tab", i); // slides the blue pill
     t.setAttribute("aria-selected", selected);
     t.tabIndex = selected ? 0 : -1;
   });
@@ -76,6 +80,14 @@ function selectProjectTab(tab) {
     item.hidden = item.dataset.category !== tab.dataset.filter;
   });
   if (window.AOS) AOS.refresh();
+
+  // The new projects rise in softly
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  projectFade?.cancel();
+  projectFade = projectContainer.animate(
+    [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }],
+    { duration: 500, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" }
+  );
 }
 
 projectTabs.forEach((tab, i) => {
