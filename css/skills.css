@@ -67,16 +67,17 @@
   border-radius: 999px;
 }
 
+/* Each side is the size of the hero buttons (.button-flex) */
 .pill-tab {
+  width: 16.4rem;
+  height: 4.8rem;
   font-family: var(--font-family);
   font-size: 1.4rem;
-  font-weight: 700;
   color: var(--black-text);
-  opacity: 0.6;
+  opacity: 0.75;
   background: transparent;
   border: 0;
   border-radius: 999px;
-  padding: 1.1rem 2.4rem;
   cursor: pointer;
   transition: background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
 }
@@ -162,10 +163,11 @@
   opacity: 0.75;
 }
 
-@media (max-width: 480px) {
+@media (min-width: 1024px) {
   .pill-tab {
-    padding: 1rem 1.4rem;
-    font-size: 1.3rem;
+    width: 20rem;
+    height: 5.6rem;
+    font-size: 1.6rem;
   }
 }
 
