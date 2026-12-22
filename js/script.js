@@ -253,3 +253,52 @@ document.documentElement.addEventListener("pointerleave", (event) => {
 window.addEventListener("blur", lookAhead);
 window.addEventListener("scroll", queuePortrait, { passive: true });
 lessMotion.addEventListener("change", queuePortrait);
+
+// =============================================
+// HERO - headline appears line by line
+// =============================================
+const headline = document.querySelector(".hero-h1");
+
+function playHeadline() {
+  const text = headline.textContent.trim();
+
+  // Put each word in a span to see which words share a line
+  const words = text.split(/\s+/).map((word) => {
+    const span = document.createElement("span");
+    span.textContent = word;
+    return span;
+  });
+  headline.replaceChildren(...words.flatMap((span) => [span, " "]));
+
+  const lines = [];
+  let lastTop = null;
+  words.forEach((span) => {
+    if (span.offsetTop !== lastTop) lines.push([]);
+    lastTop = span.offsetTop;
+    lines[lines.length - 1].push(span.textContent);
+  });
+
+  const pieces = lines.map((line, index) => {
+    const piece = document.createElement("span");
+    piece.className = "hero-line";
+    piece.style.setProperty("--line", index);
+    piece.textContent = line.join(" ") + " ";
+    return piece;
+  });
+  headline.replaceChildren(...pieces);
+  headline.classList.add("is-split");
+
+  // Back to plain text afterwards, so it wraps normally if the screen turns
+  pieces[pieces.length - 1].addEventListener("animationend", () => {
+    headline.textContent = text;
+    headline.classList.replace("is-split", "is-done");
+  });
+}
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // Wait for the font (one second at most), because it decides where lines break
+  Promise.race([
+    document.fonts.ready,
+    new Promise((resolve) => setTimeout(resolve, 1000)),
+  ]).then(playHeadline);
+}
