@@ -66,7 +66,7 @@
   }
 
   .hero {
-    padding: 10rem 3.2rem;
+    padding: 10rem 3.2rem 0;
   }
 
   .hero-h1 {
@@ -125,11 +125,6 @@
   }
 
   .hero-h1 {
-    display: none;
-  }
-
-  .hero-h1-desktop {
-    display: block;
     font-size: clamp(5.3rem, 0.3rem + 7.8125vw, 6.3rem);
     line-height: clamp(6.4rem, 0.05rem + 9.9219vw, 7.67rem);
   }
@@ -232,7 +227,7 @@
     gap: 1.2rem;
   }
 
-  .hero-h1-desktop {
+  .hero-h1 {
     font-size: clamp(6.3rem, 3.6rem + 3.5156vw, 7.2rem);
     line-height: clamp(7.67rem, 4.67rem + 3.9062vw, 8.67rem);
   }
@@ -456,7 +451,7 @@
     font-size: clamp(4.1rem, 0.1rem + 3.9063vw, 5.1rem);
   }
 
-  .hero-h1-desktop {
+  .hero-h1 {
     font-size: clamp(7.2rem, -0rem + 7.0313vw, 9rem);
     line-height: clamp(8.67rem, -0.25rem + 8.7109vw, 10.9rem);
   }
@@ -669,10 +664,6 @@
 
   .hero-social-media {
     display: none;
-  }
-
-  .hero-p {
-    display: block;
   }
 }
 

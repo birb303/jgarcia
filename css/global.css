@@ -10,6 +10,7 @@
   --black: #261f22;
   --primary-color: #4398ea;
   --secondary-color: #7492bf;
+  --primary-text: #1f6bb8; /* darker blue, readable at small sizes */
   --heading-color: linear-gradient(to right, #4398ea 0%, #7492bf 100%);
   --black-text: #261f22;
   --white-text: #ffffff;

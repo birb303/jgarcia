@@ -5,6 +5,7 @@
 .about {
   padding-inline: clamp(1.6rem, -5.7412rem + 18.8235vw, 3.2rem);
   padding-block: clamp(5rem, 3.9683rem + 2.6455vw, 6rem);
+  overflow-x: clip; /* the spinning badge pokes past the edge on phones */
 }
 
 .about-h1 {
@@ -35,7 +36,17 @@
   border-radius: clamp(2.3rem, 0.4647rem + 4.7059vw, 2.7rem);
   width: clamp(32.5rem, 4.5118rem + 71.7647vw, 38.6rem);
   height: clamp(27rem, 3.6rem + 60vw, 32.1rem);
-  object-fit: cover;
+  position: relative;
+  background-color: #3f9eeb;
+}
+
+/* Sits on the bottom edge and is taller than the frame, so the head pops out */
+.about-portrait {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
 }
 
 .img-container::after {
@@ -87,9 +98,7 @@
 }
 
 .about-info span {
-  background: var(--primary-color);
-  background-clip: text;
-  color: transparent;
+  color: var(--primary-text);
 }
 
 .about-info p {
