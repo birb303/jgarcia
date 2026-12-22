@@ -3,7 +3,8 @@
    ============================================= */
 
 .project {
-  padding-inline: clamp(1.6rem, -5.7412rem + 18.8235vw, 3.2rem);
+  --project-pad: clamp(1.6rem, -5.7412rem + 18.8235vw, 3.2rem);
+  padding-inline: var(--project-pad);
   padding-block: clamp(5rem, 3.9683rem + 2.6455vw, 6rem);
 }
 

@@ -163,7 +163,8 @@ function updateVideoArrows() {
 function scrollVideos(direction) {
   const [first, second] = videoRow.children;
   const step = second.offsetLeft - first.offsetLeft;
-  const cards = Math.max(1, Math.floor(videoRow.clientWidth / step));
+  const edge = parseFloat(getComputedStyle(videoRow).paddingLeft);
+  const cards = Math.max(1, Math.floor((videoRow.clientWidth - edge) / step));
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   videoRow.scrollBy({ left: direction * cards * step, behavior: calm ? "auto" : "smooth" });
 }

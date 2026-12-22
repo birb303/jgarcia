@@ -267,7 +267,7 @@
 
   /* Project */
   .project {
-    padding-inline: clamp(3.6rem, -9rem + 16.4062vw, 7.8rem);
+    --project-pad: clamp(3.6rem, -9rem + 16.4062vw, 7.8rem);
     padding-block: clamp(6rem, 3rem + 3.9062vw, 7rem);
   }
 
@@ -490,7 +490,7 @@
 
   /* Project */
   .project {
-    padding-inline: clamp(7.8rem, 1rem + 6.6406vw, 9.5rem);
+    --project-pad: clamp(7.8rem, 1rem + 6.6406vw, 9.5rem);
     padding-block: clamp(7rem, 3rem + 3.9063vw, 8rem);
   }
 
@@ -690,7 +690,7 @@
 
   /* Project */
   .project {
-    padding-inline: clamp(9.5rem, 8.7rem + 0.625vw, 9.6rem);
+    --project-pad: clamp(9.5rem, 8.7rem + 0.625vw, 9.6rem);
   }
 
   .project-h1 {
