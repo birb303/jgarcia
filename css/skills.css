@@ -192,6 +192,31 @@
   padding-bottom: 0;
 }
 
+/* Tablets and computers: rows of 6, 5 and 4 icons, so all the skills form an
+   inverted triangle. Each icon covers 2 of the 12 columns; the 7th and 12th
+   start a new row, moved in by half an icon. Update these if the number of
+   development skills changes. */
+@media screen and (min-width: 640px) {
+  .skills .skills-triangle {
+    display: grid;
+    grid-template-columns: repeat(12, clamp(4.6rem, 1rem + 5.6vw, 5.25rem));
+    column-gap: 0;
+    max-width: none;
+  }
+
+  .skills-triangle .skills-col {
+    grid-column: span 2;
+  }
+
+  .skills-triangle .skills-col:nth-child(7) {
+    grid-column: 2 / span 2;
+  }
+
+  .skills-triangle .skills-col:nth-child(12) {
+    grid-column: 3 / span 2;
+  }
+}
+
 .experience {
   padding-top: 8rem;
 }
