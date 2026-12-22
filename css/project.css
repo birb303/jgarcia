@@ -112,10 +112,18 @@
 }
 
 .direct-to {
+  position: relative;
   display: flex;
   gap: 0.647rem;
   align-items: center;
   white-space: nowrap;
+}
+
+/* Bigger area to tap */
+.direct-to::after {
+  content: "";
+  position: absolute;
+  inset: -1.1rem -0.8rem;
 }
 
 .direct-to p {

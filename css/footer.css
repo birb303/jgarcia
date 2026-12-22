@@ -42,6 +42,19 @@
   display: inline-block;
 }
 
+.fb-ig a,
+.made-with a {
+  position: relative;
+}
+
+/* Bigger area to tap than the small icons */
+.fb-ig a::after,
+.made-with a::after {
+  content: "";
+  position: absolute;
+  inset: -1rem -0.8rem;
+}
+
 .fb-ig a {
   transition: transform 0.2s ease;
 }
@@ -64,4 +77,5 @@
   top: -60px;
   width: clamp(6.9rem, 6.2143rem + 0.8929vw, 7.5rem);
   height: auto;
+  pointer-events: none; /* it overlaps the Figma link */
 }
