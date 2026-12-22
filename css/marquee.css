@@ -4,8 +4,9 @@
 
 .marquee-box {
   position: relative;
+  isolation: isolate; /* keeps the slanted layer inside the band */
+  overflow-x: clip;
   background-color: var(--primary-color);
-  opacity: 75%;
   padding-block: 2.4rem;
   margin-bottom: clamp(5rem, 3.9683rem + 2.6455vw, 6rem);
 }
@@ -33,37 +34,49 @@
   }
 }
 
-.marquee-box:hover .marquee .service-container .slide {
+.marquee-box:hover .slide {
   animation-play-state: paused;
 }
 
 .marquee {
-  font-family: var(--heading-family);
-  padding-inline: 3.2rem;
-  max-width: 144rem;
-  margin-inline: auto;
-  color: #ffffff;
-  overflow-x: hidden;
   display: flex;
-  align-items: center;
-}
-
-.service-container {
   overflow: hidden;
-  position: relative;
-  white-space: nowrap;
 }
 
 .slide {
-  display: inline-block;
-  animation: 20s slide infinite linear;
-  width: max-content;
+  flex: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: 24s slide infinite linear;
 }
 
-.slide h1 {
-  margin: 0 clamp(1.8rem, 1.4309rem + 0.9464vw, 2.4rem);
+.slide li {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-inline: clamp(2rem, 1.4rem + 1.5vw, 3.2rem);
+  font-family: var(--heading-family);
   font-size: clamp(2.4rem, 2.1539rem + 0.6309vw, 2.8rem);
   font-weight: 500;
-  opacity: 75%;
-  display: inline;
+  white-space: nowrap;
+  color: var(--white-text);
+}
+
+.slide svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    animation: none;
+  }
 }

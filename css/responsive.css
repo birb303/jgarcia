@@ -257,10 +257,6 @@
   }
 
   /* Marquee */
-  .marquee {
-    padding-inline: clamp(3.2rem, -10.6rem + 17.9687vw, 7.8rem);
-  }
-
   .marquee-box {
     margin-bottom: clamp(6rem, 3rem + 3.9062vw, 7rem);
   }
@@ -482,10 +478,6 @@
   /* Marquee */
   .marquee-box {
     margin-bottom: clamp(7rem, 3rem + 3.9063vw, 8rem);
-  }
-
-  .marquee {
-    padding-inline: clamp(7.8rem, 1rem + 6.6406vw, 9.5rem);
   }
 
   /* Project */

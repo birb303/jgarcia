@@ -5,18 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Styles - Organized by Section -->
     <!-- Change the ?v= number (and the one on script.js) after editing CSS or JS, so visitors never get old files -->
-    <link rel="stylesheet" href="css/global.css?v=20261223j" />
-    <link rel="stylesheet" href="css/header.css?v=20261223j" />
-    <link rel="stylesheet" href="css/hero.css?v=20261223j" />
-    <link rel="stylesheet" href="css/skills.css?v=20261223j" />
-    <link rel="stylesheet" href="css/marquee.css?v=20261223j" />
-    <link rel="stylesheet" href="css/project.css?v=20261223j" />
-    <link rel="stylesheet" href="css/videos.css?v=20261223j" />
-    <link rel="stylesheet" href="css/about.css?v=20261223j" />
-    <link rel="stylesheet" href="css/contact.css?v=20261223j" />
-    <link rel="stylesheet" href="css/footer.css?v=20261223j" />
-    <link rel="stylesheet" href="css/responsive.css?v=20261223j" />
-    <link rel="stylesheet" href="css/animation.css?v=20261223j" />
+    <link rel="stylesheet" href="css/global.css?v=20261223k" />
+    <link rel="stylesheet" href="css/header.css?v=20261223k" />
+    <link rel="stylesheet" href="css/hero.css?v=20261223k" />
+    <link rel="stylesheet" href="css/skills.css?v=20261223k" />
+    <link rel="stylesheet" href="css/marquee.css?v=20261223k" />
+    <link rel="stylesheet" href="css/project.css?v=20261223k" />
+    <link rel="stylesheet" href="css/videos.css?v=20261223k" />
+    <link rel="stylesheet" href="css/about.css?v=20261223k" />
+    <link rel="stylesheet" href="css/contact.css?v=20261223k" />
+    <link rel="stylesheet" href="css/footer.css?v=20261223k" />
+    <link rel="stylesheet" href="css/responsive.css?v=20261223k" />
+    <link rel="stylesheet" href="css/animation.css?v=20261223k" />
     <link
       rel="icon"
       type="image/x-icon"
@@ -161,25 +161,23 @@
     <!-- end of home -->
 
     <!-- marquee -->
+    <!-- script.js repeats this list to fill the band -->
     <div class="marquee-box">
       <div class="marquee">
-        <div class="service-container">
-          <div class="slide">
-            <h1>Web Development</h1>
-            <h1>Web Design</h1>
-            <h1>Video Editing</h1>
-          </div>
-          <div class="slide">
-            <h1>Web Development</h1>
-            <h1>Web Design</h1>
-            <h1>Video Editing</h1>
-          </div>
-          <div class="slide">
-            <h1>Web Development</h1>
-            <h1>Web Design</h1>
-            <h1>Video Editing</h1>
-          </div>
-        </div>
+        <ul class="slide">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5 2.5 12 8 17.5M16 6.5l5.5 5.5-5.5 5.5M13.6 4.5l-3.2 15" /></svg>
+            Web Development
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L16.4 4.2a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8zM14.4 6.2l3.4 3.4" /></svg>
+            Web Design
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M10 8.3v7.4l6-3.7z" /></svg>
+            Video Editing
+          </li>
+        </ul>
       </div>
     </div>
     <!-- end of marquee -->
@@ -923,7 +921,7 @@
     </section>
     <!-- end of contact -->
 
-    <script src="js/script.js?v=20261223j"></script>
+    <script src="js/script.js?v=20261223k"></script>
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
     <script>
       AOS.init();

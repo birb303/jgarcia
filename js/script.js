@@ -61,6 +61,16 @@ window.addEventListener("scroll", () => {
 });
 
 // =============================================
+// MARQUEE - repeat the list so it fills wide screens
+// =============================================
+const slide = document.querySelector(".slide");
+for (let i = 0; i < 6; i++) {
+  const copy = slide.cloneNode(true);
+  copy.setAttribute("aria-hidden", "true"); // screen readers hear it once
+  slide.after(copy);
+}
+
+// =============================================
 // PROJECT TABS - filter cards by Web / Editing
 // =============================================
 const projectTabs = document.querySelectorAll(".project-tabs .pill-tab");
