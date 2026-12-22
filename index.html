@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/skills.css" />
     <link rel="stylesheet" href="css/marquee.css" />
     <link rel="stylesheet" href="css/project.css" />
+    <link rel="stylesheet" href="css/videos.css" />
     <link rel="stylesheet" href="css/about.css" />
     <link rel="stylesheet" href="css/contact.css" />
     <link rel="stylesheet" href="css/footer.css" />
@@ -23,7 +24,19 @@
     />
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
 
-    <title>jgarcia.</title>
+    <title>JGarcia</title>
+    <meta name="description" content="Jairo Garcia builds websites and edits short-form videos. See web projects, an AI video editing tool and contact details." />
+
+    <!-- Link preview (LinkedIn, Messenger, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://birb303.github.io/jgarcia/" />
+    <meta property="og:title" content="Jairo Garcia | Front-End Developer &amp; Video Editor" />
+    <meta property="og:description" content="Jairo Garcia builds websites and edits short-form videos. See web projects, an AI video editing tool and contact details." />
+    <meta property="og:image" content="https://birb303.github.io/jgarcia/assets/img/link-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
     <!-- Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -85,30 +98,6 @@
                 height="22"
               />
             </a>
-            <a
-              href="https://www.linkedin.com/in/jairo-garcia-5a1ab8249/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src="assets/svg/Desktop LinkedIn.svg"
-                alt="LinkedIn Profile"
-                width="22"
-                height="22"
-              />
-            </a>
-            <a
-              href="https://dribbble.com/Webdevdes"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src="assets/svg/Desktop Dribbble.svg"
-                alt="Dribbble Profile"
-                width="23"
-                height="23"
-              />
-            </a>
           </div>
         </header>
       </div>
@@ -116,8 +105,12 @@
       <div class="hero-down" data-aos="fade-right" data-aos-duration="500">
         <div class="hero">
           <p class="my-name">Hey there, I'm Jairo</p>
-          <h1 class="hero-h1">DESIGN AND DEVELOP</h1>
-          <h1 class="hero-h1-desktop">Web Designer Front-End Developer</h1>
+          <h1 class="hero-h1">I build websites and edit videos that sell.</h1>
+          <p class="hero-p">
+            I'm a front-end developer and video editor, and I love helping
+            businesses create their own websites. If you’re interested in
+            hiring me, <a href="#contact">get in touch</a>.
+          </p>
           <div class="hero-social-media">
             <a href="https://github.com/birb303">
               <img
@@ -127,36 +120,29 @@
                 height="28.76"
               />
             </a>
-            <a href="https://www.linkedin.com/in/jairo-garcia-5a1ab8249/">
-              <img
-                src="assets/svg/Desktop LinkedIn.svg"
-                alt="LinkedIn Profile"
-                width="28"
-                height="28"
-              />
-            </a>
-            <a href="https://dribbble.com/Webdevdes">
-              <img
-                src="assets/svg/Desktop Dribbble.svg"
-                alt="Dribbble Profile"
-                width="29"
-                height="29"
-              />
-            </a>
           </div>
-          <p class="hero-p">
-            I enjoy making websites and I love helping businesses create their
-            own websites. If you’re interested in hiring me, just hit the
-            contact button.
-          </p>
         </div>
 
-        <div class="desktop-button">
-          <a href="#project">
-            <div class="button-flex">
-              <p>See my work</p>
-              <img src="assets/svg/Hero-down.svg" alt="down" />
-            </div>
+        <div class="hero-buttons">
+          <div class="desktop-button">
+            <a href="#project">
+              <div class="button-flex">
+                <p>See my work</p>
+                <img src="assets/svg/Hero-down.svg" alt="down" />
+              </div>
+            </a>
+          </div>
+          <a
+            class="resume-button button-flex"
+            href="assets/Jairo-Garcia-Resume.pdf"
+            target="_blank"
+            rel="noopener"
+          >
+            <p>View resume</p>
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+              <path d="M14 3v5h5M9 13h6M9 17h4" />
+            </svg>
           </a>
         </div>
 
@@ -200,15 +186,125 @@
         <button class="pill-tab" role="tab" data-filter="editing" aria-selected="false" tabindex="-1">Editing</button>
       </div>
       <div class="project-container">
-        <div class="sample-edits" data-category="editing" hidden>
-          <p class="sample-edits-title">Sample edits</p>
-          <p>New edits are on the way. Check back soon.</p>
+        <div class="video-section" data-category="editing" hidden data-aos="fade-up" data-aos-duration="500">
+          <p class="video-intro">Short-form videos I edited at Nobleware Studio for jewelry and watch brands. Each one passed a million views.</p>
+          <div class="video-carousel">
+            <div class="video-row" role="group" aria-label="Edited videos">
+              <button type="button" class="video-card" aria-haspopup="dialog" data-video="assets/videos/ranking-diamond-cuts.mp4" data-instagram="https://www.instagram.com/reels/DVZIa_qjxi4/">
+                <span class="video-thumb">
+                  <img src="assets/videos/posters/ranking-diamond-cuts.webp" width="540" height="960" loading="lazy" alt="" />
+                  <video data-src="assets/videos/previews/ranking-diamond-cuts.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+                  <span class="video-play" aria-hidden="true"></span>
+                  <span class="video-views"><img src="assets/svg/views.svg" width="24" height="24" alt="" />6.8M<span class="sr-only"> views</span></span>
+                  <span class="video-duration">0:15</span>
+                </span>
+                <span class="video-title">Ranking diamond cuts</span>
+                <span class="video-client">Buchroeders</span>
+              </button>
+              <button type="button" class="video-card" aria-haspopup="dialog" data-video="assets/videos/propose-now.mp4" data-instagram="https://www.instagram.com/p/Db3y-8QglGQ/">
+                <span class="video-thumb">
+                  <img src="assets/videos/posters/propose-now.webp" width="540" height="960" loading="lazy" alt="" />
+                  <video data-src="assets/videos/previews/propose-now.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+                  <span class="video-play" aria-hidden="true"></span>
+                  <span class="video-views"><img src="assets/svg/views.svg" width="24" height="24" alt="" />4.9M<span class="sr-only"> views</span></span>
+                  <span class="video-duration">0:26</span>
+                </span>
+                <span class="video-title">Propose now</span>
+                <span class="video-client">Buchroeders</span>
+              </button>
+              <button type="button" class="video-card" aria-haspopup="dialog" data-video="assets/videos/proposal-challenge.mp4" data-instagram="https://www.instagram.com/reels/DVbc9JRAAPz/">
+                <span class="video-thumb">
+                  <img src="assets/videos/posters/proposal-challenge.webp" width="540" height="960" loading="lazy" alt="" />
+                  <video data-src="assets/videos/previews/proposal-challenge.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+                  <span class="video-play" aria-hidden="true"></span>
+                  <span class="video-views"><img src="assets/svg/views.svg" width="24" height="24" alt="" />3M<span class="sr-only"> views</span></span>
+                  <span class="video-duration">0:09</span>
+                </span>
+                <span class="video-title">The proposal challenge</span>
+                <span class="video-client">Buchroeders</span>
+              </button>
+              <button type="button" class="video-card" aria-haspopup="dialog" data-video="assets/videos/diamond-shape.mp4" data-instagram="https://www.instagram.com/p/Da8PGJrAAce/">
+                <span class="video-thumb">
+                  <img src="assets/videos/posters/diamond-shape.webp" width="540" height="960" loading="lazy" alt="" />
+                  <video data-src="assets/videos/previews/diamond-shape.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+                  <span class="video-play" aria-hidden="true"></span>
+                  <span class="video-views"><img src="assets/svg/views.svg" width="24" height="24" alt="" />2.7M<span class="sr-only"> views</span></span>
+                  <span class="video-duration">0:10</span>
+                </span>
+                <span class="video-title">Which diamond shape screams her?</span>
+                <span class="video-client">Diamond Banc</span>
+              </button>
+              <button type="button" class="video-card" aria-haspopup="dialog" data-video="assets/videos/girlfriend-gift.mp4" data-instagram="https://www.instagram.com/p/DYCoSMXA8zQ/">
+                <span class="video-thumb">
+                  <img src="assets/videos/posters/girlfriend-gift.webp" width="540" height="960" loading="lazy" alt="" />
+                  <video data-src="assets/videos/previews/girlfriend-gift.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+                  <span class="video-play" aria-hidden="true"></span>
+                  <span class="video-views"><img src="assets/svg/views.svg" width="24" height="24" alt="" />2.6M<span class="sr-only"> views</span></span>
+                  <span class="video-duration">0:08</span>
+                </span>
+                <span class="video-title">What should I get my girlfriend?</span>
+                <span class="video-client">Buchroeders</span>
+              </button>
+              <button type="button" class="video-card" aria-haspopup="dialog" data-video="assets/videos/which-rolex.mp4" data-instagram="https://www.instagram.com/p/DaNizO8glBl/">
+                <span class="video-thumb">
+                  <img src="assets/videos/posters/which-rolex.webp" width="540" height="960" loading="lazy" alt="" />
+                  <video data-src="assets/videos/previews/which-rolex.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+                  <span class="video-play" aria-hidden="true"></span>
+                  <span class="video-views"><img src="assets/svg/views.svg" width="24" height="24" alt="" />2.3M<span class="sr-only"> views</span></span>
+                  <span class="video-duration">0:09</span>
+                </span>
+                <span class="video-title">Which Rolex would he choose?</span>
+                <span class="video-client">Diamond Banc</span>
+              </button>
+              <button type="button" class="video-card" aria-haspopup="dialog" data-video="assets/videos/which-bracelet.mp4" data-instagram="https://www.instagram.com/reels/DTkqfXCgR8H/">
+                <span class="video-thumb">
+                  <img src="assets/videos/posters/which-bracelet.webp" width="540" height="960" loading="lazy" alt="" />
+                  <video data-src="assets/videos/previews/which-bracelet.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+                  <span class="video-play" aria-hidden="true"></span>
+                  <span class="video-views"><img src="assets/svg/views.svg" width="24" height="24" alt="" />1.6M<span class="sr-only"> views</span></span>
+                  <span class="video-duration">0:32</span>
+                </span>
+                <span class="video-title">Which bracelet is hotter?</span>
+                <span class="video-client">Diamond Banc</span>
+              </button>
+              <button type="button" class="video-card" aria-haspopup="dialog" data-video="assets/videos/which-holds-more-value.mp4" data-instagram="https://www.instagram.com/reels/DTRc30IgODd/">
+                <span class="video-thumb">
+                  <img src="assets/videos/posters/which-holds-more-value.webp" width="540" height="960" loading="lazy" alt="" />
+                  <video data-src="assets/videos/previews/which-holds-more-value.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+                  <span class="video-play" aria-hidden="true"></span>
+                  <span class="video-views"><img src="assets/svg/views.svg" width="24" height="24" alt="" />1.4M<span class="sr-only"> views</span></span>
+                  <span class="video-duration">1:03</span>
+                </span>
+                <span class="video-title">Which holds more value?</span>
+                <span class="video-client">Diamond Banc</span>
+              </button>
+              <button type="button" class="video-card" aria-haspopup="dialog" data-video="assets/videos/he-listened.mp4">
+                <span class="video-thumb">
+                  <img src="assets/videos/posters/he-listened.webp" width="540" height="960" loading="lazy" alt="" />
+                  <video data-src="assets/videos/previews/he-listened.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+                  <span class="video-play" aria-hidden="true"></span>
+                  <span class="video-views"><img src="assets/svg/views.svg" width="24" height="24" alt="" />1.05M<span class="sr-only"> views</span></span>
+                  <span class="video-duration">0:23</span>
+                </span>
+                <span class="video-title">He listened to every detail</span>
+                <span class="video-client">Buchroeders</span>
+              </button>
+            </div>
+            <button type="button" class="video-arrow video-arrow-prev" aria-label="Previous videos" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
+            <button type="button" class="video-arrow video-arrow-next" aria-label="More videos">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
         </div>
         <div class="project-card" data-category="web" data-aos="fade-up" data-aos-duration="500">
           <img
             class="card-img"
-            src="assets/img/nobleware-portfolio.png"
+            src="assets/img/nobleware-portfolio.webp"
             alt="Nobleware Studio home page on a laptop and phone"
+            width="1920"
+            height="1080"
             loading="lazy"
           />
           <div class="card-info">
@@ -257,8 +353,10 @@
         <div class="project-card" data-category="web" data-aos="fade-up" data-aos-duration="500">
           <img
             class="card-img"
-            src="assets/img/beanlover-portfolio.png"
-            alt="Bean Lover Coffee menu page on a laptop and phone"
+            src="assets/img/beanlover-portfolio.webp"
+            alt="Bean Lover Coffee home page on a laptop and menu page on a phone"
+            width="1920"
+            height="1080"
             loading="lazy"
           />
           <div class="card-info">
@@ -310,11 +408,13 @@
             </div>
           </div>
         </div>
-        <div class="project-card" data-category="editing" hidden data-aos="fade-up" data-aos-duration="500">
+        <div class="project-card" data-category="web" data-aos="fade-up" data-aos-duration="500">
           <img
             class="card-img"
-            src="assets/img/claude-edit-portfolio.png"
+            src="assets/img/claude-edit-portfolio.webp"
             alt="Claude-edit Library on a laptop, the Studio revision screen, and the six steps of how it works"
+            width="1920"
+            height="1080"
             loading="lazy"
           />
           <div class="card-info">
@@ -356,8 +456,11 @@
         <div class="project-card" data-category="web" data-aos="fade-up" data-aos-duration="500">
           <img
             class="card-img"
-            src="assets/img/casa-portfolio.png"
+            src="assets/img/casa-portfolio.webp"
             alt="Casa Sebastian resort booking page"
+            width="1920"
+            height="1080"
+            loading="lazy"
           />
           <div class="card-info">
             <h1 class="card-h1">CASA SEBASTIAN RESERVATION SYSTEM</h1>
@@ -392,20 +495,6 @@
             <div class="info-direct">
               <a
                 class="direct-to"
-                href="https://github.com/birb303/CasaSebastian"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <p>Code</p>
-                <img
-                  class="direct-github"
-                  src="assets/svg/Projects-github.svg"
-                  alt="Code"
-                />
-              </a>
-
-              <a
-                class="direct-to"
                 href="https://www.figma.com/design/pMPK8gfRJJfWC6vnF2lvvv/RESORT-RESERVATION?node-id=4-2&t=JKs8wRuKv9veYOQU-1"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -437,8 +526,11 @@
         <div class="project-card" data-category="web" data-aos="fade-up" data-aos-duration="500">
           <img
             class="card-img"
-            src="assets/img/attendance-portfolio.png"
+            src="assets/img/attendance-portfolio.webp"
             alt="RFID attendance monitoring dashboard"
+            width="1920"
+            height="1080"
+            loading="lazy"
           />
           <div class="card-info">
             <h1 class="card-h1">RFID STUDENT ATTENDANCE MONITORING SYSTEM</h1>
@@ -521,8 +613,11 @@
         <div class="project-card" data-category="web" data-aos="fade-up" data-aos-duration="500">
           <img
             class="card-img"
-            src="assets/img/kuyaj-portfolio.png"
+            src="assets/img/kuyaj-portfolio.webp"
             alt="Kuya J Clothing inventory app prototype"
+            width="1920"
+            height="1080"
+            loading="lazy"
           />
           <div class="card-info">
             <h1 class="card-h1">KUYA J CLOTHING INVENTORY</h1>
@@ -571,8 +666,11 @@
         <div class="project-card" data-category="web" data-aos="fade-up" data-aos-duration="500">
           <img
             class="card-img"
-            src="assets/img/trrye-portfolio.png"
+            src="assets/img/trrye-portfolio.webp"
             alt="TRRYE video editor portfolio on a laptop and phone"
+            width="1920"
+            height="1080"
+            loading="lazy"
           />
           <div class="card-info">
             <h1 class="card-h1">EDITOR’S SHOWCASE PORTFOLIO</h1>
@@ -638,37 +736,23 @@
             </div>
           </div>
         </div>
-        <div class="project-card" data-category="web" data-aos="fade-up" data-aos-duration="500">
-          <img
-            class="card-img"
-            src="assets/img/my-portfolio.png"
-            alt="First-year college portfolio website"
-          />
-          <div class="card-info">
-            <h1 class="card-h1">FIRST YEAR COLLEGE PORTFOLIO</h1>
-            <p class="card-p">
-              This is my first portfolio, where I store all of my projects in my
-              first year. It all started here. You can visit my previous
-              projects, which are easy to navigate.
-            </p>
-            <div class="info-tools">
-              <div class="tools-container">
-                <p class="tools">Bootstrap</p>
-              </div>
-              <div class="tools-container">
-                <p class="tools">Php</p>
-              </div>
-              <div class="tools-container">
-                <p class="tools">MySql</p>
-              </div>
-            </div>
-            <div class="info-direct">
-            </div>
-          </div>
-        </div>
       </div>
     </section>
     <!-- end of project -->
+
+    <!-- video player (opened from the Editing tab) -->
+    <dialog class="video-player" id="videoPlayer" aria-label="Video player">
+      <div class="video-player-bar">
+        <a class="video-player-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="View on Instagram" title="View on Instagram" hidden>
+          <svg viewBox="0 0 21.2 20.7" fill="none" stroke="currentColor" stroke-width="1.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 14.45a4.11 4.11 0 1 0 0-8.22 4.11 4.11 0 0 0 0 8.22Z" /><path d="M1.35 14.45V6.23a5.14 5.14 0 0 1 5.14-5.14h8.22a5.14 5.14 0 0 1 5.14 5.14v8.22a5.14 5.14 0 0 1-5.14 5.14H6.49a5.14 5.14 0 0 1-5.14-5.14Z" /><path d="M16.25 4.7l.01-.01" /></svg>
+        </a>
+        <button type="button" class="video-player-close" aria-label="Close video" title="Close">
+          <svg viewBox="0 0 21 21" fill="none" stroke="currentColor" stroke-width="1.57" stroke-linecap="round" aria-hidden="true"><path d="M4 4l13 13M17 4L4 17" /></svg>
+        </button>
+      </div>
+      <video controls playsinline preload="none"></video>
+      <p class="video-player-error" role="status" hidden>This video couldn't load. Please try again.</p>
+    </dialog>
 
     <!-- skills section -->
     <section class="skills" id="skills">
@@ -681,6 +765,7 @@
         <div class="skills-col"><img class="skills-svg" src="assets/svg/css.svg" alt="" /><p>CSS</p></div>
         <div class="skills-col"><img class="skills-svg" src="assets/svg/javascript.svg" alt="" /><p>JavaScript</p></div>
         <div class="skills-col"><img class="skills-svg" src="assets/svg/typescript.svg" alt="" /><p>TypeScript</p></div>
+        <div class="skills-col"><img class="skills-svg" src="assets/svg/python.svg" alt="" /><p>Python</p></div>
         <div class="skills-col"><img class="skills-svg" src="assets/svg/react.svg" alt="" /><p>React</p></div>
         <div class="skills-col"><img class="skills-svg" src="assets/svg/nextjs.svg" alt="" /><p>Next.js</p></div>
         <div class="skills-col"><img class="skills-svg" src="assets/svg/tailwind.svg" alt="" /><p>Tailwind</p></div>
@@ -698,6 +783,7 @@
         <h2 class="skills-group-label">Design</h2>
         <div class="skills-flex">
         <div class="skills-col"><img class="skills-svg" src="assets/svg/figma.svg" alt="" /><p>Figma</p></div>
+        <div class="skills-col"><img class="skills-svg" src="assets/svg/canva.svg" alt="" /><p>Canva</p></div>
         <div class="skills-col"><img class="skills-svg" src="assets/svg/Webflow.svg" alt="" /><p>Webflow</p></div>
         </div>
       </div>
@@ -724,10 +810,10 @@
           </li>
           <li class="timeline-item" data-aos="fade-up" data-aos-duration="500">
             <p class="timeline-date">2026</p>
-            <h3 class="timeline-role">BS Information Technology · Cum Laude</h3>
+            <h3 class="timeline-role">BS Information Technology</h3>
             <p class="timeline-text">
-              Graduated with honors. Projects included an RFID attendance system,
-              a resort reservation system and an inventory system.
+              Projects included an RFID attendance system, a resort reservation
+              system and an inventory system.
             </p>
           </li>
         </ol>
@@ -744,11 +830,16 @@
           data-aos="fade-right"
           data-aos-duration="500"
         >
-          <img
-            class="about-img"
-            src="assets/img/about-jairo.jpeg"
-            alt="about-img"
-          />
+          <div class="about-img">
+            <img
+              class="about-portrait"
+              src="assets/img/portrait/center.webp"
+              width="940"
+              height="940"
+              alt="Pixel art portrait of Jairo Garcia wearing a blue VR headset"
+              loading="lazy"
+            />
+          </div>
           <img class="eyy" src="assets/svg/eyyy.svg" alt="eyy" />
           <img
             class="eyy designer"
@@ -761,7 +852,7 @@
           <h1>Hello I am <span>Jairo Garcia.</span></h1>
           <p>
             I am a <span>front-end developer and video editor</span>. I
-            graduated <span>Cum Laude with a BS in Information Technology</span>
+            graduated with a <span>BS in Information Technology</span>
             in 2026, and since July 2025 I’ve edited short-form video for brands
             at Nobleware Studio.
             <br />
@@ -800,7 +891,7 @@
           <img class="mail" src="assets/svg/contact-email.svg" alt="email" />
           <div class="call-p">
             <p class="call-bold">Email</p>
-            <p>garciajew78@gmail.com</p>
+            <p><a href="mailto:garciajew78@gmail.com">garciajew78@gmail.com</a></p>
           </div>
         </div>
         <div class="call number">
@@ -811,7 +902,7 @@
           />
           <div class="call-p">
             <p class="call-bold">Contact</p>
-            <p>+(63) 998-247-9300</p>
+            <p><a href="tel:+639982479300">+(63) 998-247-9300</a></p>
           </div>
         </div>
       </div>

@@ -60,6 +60,16 @@
   line-height: 3.8rem;
 }
 
+.call-p a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.call-p a:hover {
+  color: var(--primary-text);
+}
+
 .call-bold {
   font-family: var(--heading-family);
   font-weight: bold;

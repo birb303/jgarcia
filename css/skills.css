@@ -63,7 +63,7 @@
   margin: 3.2rem auto 0;
   padding: 0.5rem;
   gap: 0.4rem;
-  background: #eef1f5;
+  background: rgba(67, 152, 234, 0.12);
   border-radius: 999px;
 }
 
@@ -86,7 +86,7 @@
 }
 
 .pill-tab[aria-selected="true"] {
-  background: var(--black);
+  background: var(--heading-color);
   color: var(--white-text);
   opacity: 1;
 }
@@ -94,25 +94,6 @@
 .pill-tab:focus-visible {
   outline: 2px solid var(--primary-color);
   outline-offset: 2px;
-}
-
-.sample-edits {
-  width: 100%;
-  max-width: 42rem;
-  margin-inline: auto;
-  padding: 2.4rem;
-  border: 2px dashed #c9d6e6;
-  border-radius: 1.6rem;
-  text-align: center;
-  font-family: var(--font-family);
-  font-size: 1.4rem;
-  color: var(--black-text);
-}
-
-.sample-edits-title {
-  font-weight: 800;
-  font-size: 1.6rem;
-  margin-bottom: 0.6rem;
 }
 
 /* =============================================
@@ -165,7 +146,7 @@
 .timeline-date {
   font-size: 1.3rem;
   font-weight: 700;
-  color: var(--primary-color);
+  color: var(--primary-text);
   margin-bottom: 0.4rem;
 }
 
@@ -203,7 +184,7 @@
   letter-spacing: 0.15em;
   text-transform: uppercase;
   text-align: center;
-  color: var(--primary-color);
+  color: var(--primary-text);
 }
 
 .skills .skills-group .skills-flex {
