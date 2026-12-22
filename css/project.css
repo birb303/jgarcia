@@ -22,7 +22,7 @@
 .project-container {
   display: flex;
   flex-direction: column;
-  gap: clamp(6.4rem, 4.0229rem + 6.0952vw, 12.8rem);
+  gap: clamp(4rem, 2.8rem + 3.2vw, 7.2rem);
 }
 
 /* Project Card */
