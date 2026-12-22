@@ -20,7 +20,7 @@
   opacity: 0.75;
 }
 
-/* One row that scrolls sideways and runs to both edges of the screen.
+/* Touch screens: one row that scrolls sideways and runs to both edges of the screen.
    --row-edge lines the first card up with the rest of the page. */
 .video-carousel {
   --card-width: 22rem;
@@ -41,6 +41,25 @@
 
 .video-row::-webkit-scrollbar {
   display: none;
+}
+
+/* Dragging with a mouse (script.js); phones swipe by themselves */
+@media (hover: hover) {
+  .video-row,
+  .video-row .video-card {
+    cursor: grab;
+  }
+}
+
+.video-row.dragging,
+.video-row.settling {
+  scroll-snap-type: none;
+}
+
+.video-row.dragging,
+.video-row.dragging .video-card {
+  cursor: grabbing;
+  user-select: none;
 }
 
 /* Card */
@@ -191,6 +210,40 @@
 
   .video-row {
     gap: 2rem;
+  }
+}
+
+/* Computers: four full cards inside the page margin, the rest stay hidden.
+   The small edge leaves room for the shadows; it must be less than the gap. */
+@media (min-width: 1025px) and (hover: hover) {
+  /* Same width as the project cards in the Web tab (responsive.css) */
+  .video-section {
+    max-width: 86.8rem;
+  }
+
+  .video-carousel {
+    --card-width: calc((100% - 6rem) / 4);
+    --row-edge: 1.6rem;
+  }
+
+  .video-row {
+    margin-inline: calc(-1 * var(--row-edge));
+    /* fades out the shadow of the next hidden card */
+    --fade: linear-gradient(to right, transparent, #000 1rem calc(100% - 1rem), transparent);
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
+  }
+}
+
+@media (min-width: 1280px) and (hover: hover) {
+  .video-section {
+    max-width: 109.1rem;
+  }
+}
+
+@media (min-width: 1440px) and (hover: hover) {
+  .video-section {
+    max-width: 124.8rem;
   }
 }
 

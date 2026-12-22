@@ -150,7 +150,7 @@ videoPlayer.addEventListener("close", () => {
   playerVideo.load();
 });
 
-// Arrows move the video row by as many cards as fit on screen
+// Arrows move the video row by as many full cards as fit on screen
 const videoRow = document.querySelector(".video-row");
 const prevVideos = document.querySelector(".video-arrow-prev");
 const nextVideos = document.querySelector(".video-arrow-next");
@@ -160,11 +160,17 @@ function updateVideoArrows() {
   nextVideos.disabled = videoRow.scrollLeft + videoRow.clientWidth > videoRow.scrollWidth - 10;
 }
 
-function scrollVideos(direction) {
+// From the start of one card to the start of the next
+function videoStep() {
   const [first, second] = videoRow.children;
-  const step = second.offsetLeft - first.offsetLeft;
+  return second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+}
+
+function scrollVideos(direction) {
+  const step = videoStep();
   const edge = parseFloat(getComputedStyle(videoRow).paddingLeft);
-  const cards = Math.max(1, Math.floor((videoRow.clientWidth - edge) / step));
+  const gap = parseFloat(getComputedStyle(videoRow).columnGap);
+  const cards = Math.max(1, Math.floor((videoRow.clientWidth - 2 * edge + gap + 1) / step));
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   videoRow.scrollBy({ left: direction * cards * step, behavior: calm ? "auto" : "smooth" });
 }
@@ -174,6 +180,62 @@ nextVideos.addEventListener("click", () => scrollVideos(1));
 videoRow.addEventListener("scroll", updateVideoArrows, { passive: true });
 // Also runs when the Editing tab opens, since the row has no size until then
 new ResizeObserver(updateVideoArrows).observe(videoRow);
+
+// Drag the row with a mouse, like a swipe. Touch screens already scroll it.
+let drag = null;
+let dragEnded = 0;
+let settleTimer;
+
+videoRow.addEventListener("pointerdown", (e) => {
+  if (e.pointerType !== "mouse" || e.button !== 0) return;
+  drag = { startX: e.clientX, startScroll: videoRow.scrollLeft, x: e.clientX, time: e.timeStamp, speed: 0, moved: false };
+});
+
+window.addEventListener("pointermove", (e) => {
+  if (!drag || e.pointerType !== "mouse") return;
+  if (!e.buttons) return endDrag(); // released outside the window
+  const distance = e.clientX - drag.startX;
+  if (!drag.moved) {
+    if (Math.abs(distance) < 6) return; // a small shake is still a click
+    drag.moved = true;
+    clearTimeout(settleTimer);
+    videoRow.classList.remove("settling");
+    videoRow.classList.add("dragging");
+  }
+  drag.speed = (e.clientX - drag.x) / Math.max(1, e.timeStamp - drag.time);
+  drag.x = e.clientX;
+  drag.time = e.timeStamp;
+  videoRow.scrollLeft = drag.startScroll - distance;
+});
+
+function endDrag(e) {
+  if (!drag) return;
+  const { moved, speed, time } = drag;
+  drag = null;
+  if (!moved) return;
+  dragEnded = performance.now();
+
+  // Glide to the nearest card, further after a quick flick
+  const step = videoStep();
+  const flick = e && e.timeStamp - time < 80 ? speed * 250 : 0;
+  const target = Math.round((videoRow.scrollLeft - flick) / step) * step;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  videoRow.classList.replace("dragging", "settling");
+  videoRow.scrollTo({ left: target, behavior: calm ? "auto" : "smooth" });
+  settleTimer = setTimeout(() => videoRow.classList.remove("settling"), 700);
+}
+
+window.addEventListener("pointerup", endDrag);
+window.addEventListener("pointercancel", endDrag);
+// Stops the browser from dragging the cover picture instead
+videoRow.addEventListener("dragstart", (e) => e.preventDefault());
+// Letting go after a drag should not open the video
+videoRow.addEventListener("click", (e) => {
+  if (e.detail && performance.now() - dragEnded < 100) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+}, true);
 
 // About portrait: the head turns toward the mouse, or toward the last tap on phones
 const portrait = document.querySelector(".about-portrait");
